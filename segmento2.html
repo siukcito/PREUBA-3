@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto - Segmento 2</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">[NOMBRE DEL PROYECTO]</a>
+      <nav aria-label="Navegación de segmentos" class="main-nav">
+        <a href="index.html" class="nav-link">Segmento 1</a>
+        <a href="segmento2.html" class="nav-link active" aria-current="page">Segmento 2</a>
+        <a href="segmento3.html" class="nav-link">Segmento 3</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <h1>Comparador y análisis de compatibilidad</h1>
+
+    <!-- Funcionalidad 1 + IA editable -->
+    <section class="card" aria-labelledby="sec-ia-2">
+      <span class="ai-badge">Sugerido por IA</span>
+      <h2 id="sec-ia-2">1. Edita tus criterios para recalcular afinidad</h2>
+      <div class="btn-group" role="group" aria-label="Criterios editables">
+        <label><input type="checkbox" class="skill-check" value="25" checked> Criterio A</label>
+        <label><input type="checkbox" class="skill-check" value="25" checked> Criterio B</label>
+        <label><input type="checkbox" class="skill-check" value="25"> Criterio C</label>
+        <label><input type="checkbox" class="skill-check" value="25"> Criterio D</label>
+      </div>
+      <p class="status-box" aria-live="polite">
+        Afinidad estimada: <strong id="afinidad-valor">50%</strong>
+      </p>
+      <button type="button" class="btn-secondary" aria-expanded="false" data-toggle="motivo-2">
+        ¿Por qué este resultado?
+      </button>
+      <div id="motivo-2" class="status-box hidden">
+        Cada criterio seleccionado suma 25% de coincidencia directa. Tú decides qué incluir.
+      </div>
+    </section>
+
+    <!-- Funcionalidad 2: Tabla comparativa -->
+    <section class="card" aria-labelledby="sec-comp">
+      <h2 id="sec-comp">2. Comparador de alternativas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Opción</th>
+            <th>Valor / Beneficio</th>
+            <th>Modalidad</th>
+            <th>Requisitos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alternativa 1</td>
+            <td>S/ 4,200 · Alto crecimiento</td>
+            <td>Híbrido</td>
+            <td>Cumples 4 de 4</td>
+          </tr>
+          <tr>
+            <td>Alternativa 2</td>
+            <td>S/ 4,500 · Flexibilidad</td>
+            <td>Remoto</td>
+            <td>Cumples 3 de 4 (Falta 1)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Funcionalidad 3: Prevención de errores con autonomía -->
+    <section class="card" aria-labelledby="sec-req">
+      <h2 id="sec-req">3. Verificación previa de requisitos</h2>
+      <p>Aviso: en la Alternativa 2 te falta 1 requisito opcional/técnico.</p>
+      <div class="btn-group">
+        <button type="button" class="btn-primary" id="btn-continuar-igual">Continuar de todos modos</button>
+        <button type="button" class="btn-secondary" id="btn-reforzar">Reforzar requisito primero</button>
+      </div>
+      <p id="estado-req" class="status-box hidden" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

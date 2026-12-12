@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto - Segmento 3</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">[NOMBRE DEL PROYECTO]</a>
+      <nav aria-label="Navegación de segmentos" class="main-nav">
+        <a href="index.html" class="nav-link">Segmento 1</a>
+        <a href="segmento2.html" class="nav-link">Segmento 2</a>
+        <a href="segmento3.html" class="nav-link active" aria-current="page">Segmento 3</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <div class="a11y-bar" role="region" aria-label="Herramientas de accesibilidad">
+      <button type="button" class="btn-secondary" data-font="-1">Texto más pequeño (A-)</button>
+      <button type="button" class="btn-secondary" data-font="1">Texto más grande (A+)</button>
+      <button type="button" class="btn-secondary" id="toggle-contrast">Alto contraste</button>
+      <button type="button" class="btn-secondary" id="btn-leer-voz">Leer en voz alta</button>
+    </div>
+
+    <h1>Avanza a tu ritmo, paso a paso</h1>
+
+    <!-- Funcionalidad 1: Interfaz emergente (Voz + alternativa texto) -->
+    <section class="card" aria-labelledby="sec-voz">
+      <span class="ai-badge">Interfaz emergente · Voz + Texto</span>
+      <h2 id="sec-voz">1. Búsqueda por texto o dictado por voz</h2>
+      <div class="form-group">
+        <label for="busqueda-simple">Escribe o dicta lo que buscas</label>
+        <input type="text" id="busqueda-simple" placeholder="Ej. Asistente administrativo">
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" id="btn-simular-voz">Dictar con voz</button>
+        <button type="button" class="btn-primary" id="btn-buscar-simple">Buscar ahora</button>
+      </div>
+      <p id="feedback-voz" class="status-box hidden" aria-live="polite"></p>
+    </section>
+
+    <!-- Funcionalidad 2: Glosario claro -->
+    <section class="card" aria-labelledby="sec-glosario">
+      <h2 id="sec-glosario">2. Información en lenguaje sencillo</h2>
+      <p><strong>Oferta:</strong> Asistente Administrativo · Remuneración: S/ 2,100 al mes.</p>
+      <button type="button" class="btn-secondary" aria-expanded="false" data-toggle="glosario-1">
+        ¿Qué significa «remuneración»?
+      </button>
+      <div id="glosario-1" class="status-box hidden">
+        «Remuneración» es el dinero total que recibirás cada mes por tu trabajo.
+      </div>
+    </section>
+
+    <!-- Funcionalidad 3: Estado visible + Control de privacidad -->
+    <section class="card" aria-labelledby="sec-priv">
+      <h2 id="sec-priv">3. Estado visible y privacidad de tus datos</h2>
+      <p><strong>Estado actual:</strong> Paso 1: Recibida (Completado) → Paso 2: En revisión (Actual) → Paso 3: Entrevista.</p>
+      <label>
+        <input type="checkbox" id="check-privacidad" checked>
+        Permitir que las organizaciones vean mi perfil (puedes apagarlo cuando quieras)
+      </label>
+      <button type="button" class="btn-secondary" aria-expanded="false" data-toggle="info-priv">
+        ¿Quién puede ver mis datos?
+      </button>
+      <div id="info-priv" class="status-box hidden">
+        Solo las organizaciones a las que tú decidas postular. Nunca compartimos tus datos sin tu permiso.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

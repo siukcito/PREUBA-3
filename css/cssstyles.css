@@ -1,0 +1,244 @@
+:root {
+  /* Regla 60-30-10: cambia solo estos 3 valores según tu Parte I */
+  --bg-60: #F7F9FC;        /* 60% Dominante: fondo limpio */
+  --brand-30: #0B2545;     /* 30% Secundario: header, títulos, bordes */
+  --accent-10: #F59E0B;    /* 10% Acento: botón principal */
+  --accent-text: #0B2545;  /* Contraste >= 4.5:1 sobre acento */
+  --surface: #FFFFFF;
+  --text-main: #102A43;
+  --text-muted: #486581;
+  --border: #BCCCDC;
+  --base-size: 16px;
+}
+
+html {
+  font-size: var(--base-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: var(--bg-60);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* Modo Alto Contraste (Inclusión / Accesibilidad) */
+body.high-contrast {
+  --bg-60: #000000;
+  --surface: #111111;
+  --brand-30: #FFD60A;
+  --accent-10: #FFD60A;
+  --accent-text: #000000;
+  --text-main: #FFFFFF;
+  --text-muted: #E5E5E5;
+  --border: #FFD60A;
+}
+
+/* Foco visible con teclado */
+:focus-visible {
+  outline: 3px solid var(--accent-10);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--accent-10);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header y Navegación compartida (30% Secundario) */
+.site-header {
+  background-color: var(--brand-30);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--accent-10);
+}
+body.high-contrast .site-header {
+  background-color: #111111;
+  color: #FFD60A;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+}
+body.high-contrast .nav-link {
+  color: #FFD60A;
+  border-color: #FFD60A;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background-color: var(--accent-10);
+  color: var(--accent-text);
+  border-color: var(--accent-10);
+}
+
+/* Barra de accesibilidad */
+.a11y-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 2px solid var(--brand-30);
+  border-radius: 8px;
+}
+
+/* Grid y Tarjetas */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--brand-30);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+h1, h2, h3 {
+  color: var(--brand-30);
+  margin-top: 0;
+}
+
+/* Etiqueta IA y transparencia */
+.ai-badge {
+  display: inline-block;
+  background: var(--brand-30);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+body.high-contrast .ai-badge {
+  background: #FFD60A;
+  color: #000000;
+}
+
+/* Botones: 10% Acento solo para acción principal */
+.btn-primary {
+  background-color: var(--accent-10);
+  color: var(--accent-text);
+  border: 2px solid var(--brand-30);
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--brand-30);
+  border: 2px solid var(--brand-30);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Formularios y Estados */
+.form-group {
+  margin-bottom: 0.85rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.55rem;
+  border: 2px solid var(--brand-30);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.status-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-left: 4px solid var(--accent-10);
+  background: var(--bg-60);
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+th, td {
+  border: 1px solid var(--brand-30);
+  padding: 0.6rem;
+  text-align: left;
+}
+th {
+  background: var(--brand-30);
+  color: #FFFFFF;
+}
+body.high-contrast th {
+  background: #FFD60A;
+  color: #000000;
+}
